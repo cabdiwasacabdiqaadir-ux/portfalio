@@ -10,7 +10,16 @@ export default function Navbar({ activeSection }) {
 
   const scrollTo = (id) => {
     setMenuOpen(false)
-    document.getElementById(id.toLowerCase())?.scrollIntoView({ behavior: 'smooth' })
+    const targetId = id.toLowerCase()
+    const element = document.getElementById(targetId)
+
+    if (element) {
+      const headerOffset = 70
+      const scrollPosition = element.getBoundingClientRect().top + window.pageYOffset - headerOffset
+      window.scrollTo({ top: scrollPosition, behavior: 'smooth' })
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
   }
 
   return (

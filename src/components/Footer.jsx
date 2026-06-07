@@ -3,7 +3,16 @@ import { SOCIAL_LINKS, NAV_LINKS } from '../data/portfolio'
 
 export default function Footer() {
   const scrollTo = (id) => {
-    document.getElementById(id.toLowerCase())?.scrollIntoView({ behavior: 'smooth' })
+    const targetId = id.toLowerCase()
+    const element = document.getElementById(targetId)
+
+    if (element) {
+      const headerOffset = 70
+      const scrollPosition = element.getBoundingClientRect().top + window.pageYOffset - headerOffset
+      window.scrollTo({ top: scrollPosition, behavior: 'smooth' })
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
   }
 
   return (
