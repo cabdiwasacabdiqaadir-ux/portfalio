@@ -15,17 +15,7 @@ export default function Footer() {
       }}
     >
       {/* Top row */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: '1fr auto 1fr',
-          gap: '2rem',
-          alignItems: 'start',
-          marginBottom: '50px',
-          paddingBottom: '50px',
-          borderBottom: '1px solid rgba(201,168,76,0.07)',
-        }}
-      >
+      <div className="footer-top">
         {/* Brand */}
         <div>
           <img
@@ -48,13 +38,7 @@ export default function Footer() {
         </div>
 
         {/* Divider */}
-        <div
-          style={{
-            width: '1px',
-            alignSelf: 'stretch',
-            background: 'rgba(201,168,76,0.08)',
-          }}
-        />
+        <div className="footer-divider" />
 
         {/* Nav + Social */}
         <div style={{ display: 'flex', gap: '4rem', justifyContent: 'flex-end' }}>

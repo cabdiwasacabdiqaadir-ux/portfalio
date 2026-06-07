@@ -15,6 +15,7 @@ export default function Navbar({ activeSection }) {
 
   return (
     <nav
+      className="site-nav"
       style={{
         position: 'fixed',
         top: 0,
@@ -41,7 +42,7 @@ export default function Navbar({ activeSection }) {
       </button>
 
       {/* Desktop Links */}
-      <div style={{ display: 'flex', gap: '2.5rem', alignItems: 'center' }}>
+      <div className="nav-links" style={{ display: 'flex', gap: '2.5rem', alignItems: 'center' }}>
         {NAV_LINKS.map((link) => (
           <button
             key={link}
@@ -96,6 +97,57 @@ export default function Navbar({ activeSection }) {
           Hire Me
         </button>
       </div>
+
+      <button
+        className="nav-toggle"
+        onClick={() => setMenuOpen((prev) => !prev)}
+        aria-label="Toggle menu"
+      >
+        {menuOpen ? '✕' : '☰'}
+      </button>
+
+      {menuOpen && (
+        <div className={`mobile-menu open`}>
+          {NAV_LINKS.map((link) => (
+            <button
+              key={link}
+              onClick={() => scrollTo(link)}
+              className={`nav-link${activeSection === link.toLowerCase() ? ' active' : ''}`}
+              style={{
+                background: 'none',
+                border: 'none',
+                color: activeSection === link.toLowerCase() ? '#C9A84C' : '#C8C0B4',
+                fontSize: '0.95rem',
+                letterSpacing: '0.12em',
+                textTransform: 'uppercase',
+                cursor: 'pointer',
+                fontFamily: 'inherit',
+                padding: '0.85rem 0',
+              }}
+            >
+              {link}
+            </button>
+          ))}
+          <button
+            onClick={() => scrollTo('Contact')}
+            style={{
+              width: '100%',
+              background: 'transparent',
+              border: '1px solid #C9A84C',
+              color: '#C9A84C',
+              padding: '12px 0',
+              fontSize: '0.9rem',
+              letterSpacing: '0.12em',
+              textTransform: 'uppercase',
+              cursor: 'pointer',
+              fontFamily: 'inherit',
+              marginTop: '0.8rem',
+            }}
+          >
+            Hire Me
+          </button>
+        </div>
+      )}
     </nav>
   )
 }

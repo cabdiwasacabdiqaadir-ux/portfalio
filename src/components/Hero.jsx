@@ -9,13 +9,10 @@ export default function Hero() {
   return (
     <section
       id="about"
+      className="hero-grid"
       style={{
         minHeight: '100vh',
-        display: 'grid',
-        gridTemplateColumns: '1fr 1fr',
-        alignItems: 'center',
         padding: '80px 5% 60px',
-        gap: '4rem',
         position: 'relative',
         overflow: 'hidden',
       }}
@@ -178,13 +175,8 @@ export default function Hero() {
 
         {/* Stats */}
         <div
+          className="hero-stats"
           style={{
-            display: 'flex',
-            gap: '2.5rem',
-            marginTop: '3.5rem',
-            paddingTop: '2.5rem',
-            borderTop: '1px solid rgba(201,168,76,0.12)',
-            flexWrap: 'wrap',
             animation: 'fadeInUp 0.9s ease 0.5s both',
           }}
         >
@@ -214,7 +206,7 @@ export default function Hero() {
 
       {/* ── RIGHT IMAGE ── */}
       <div
-        className="animate-float"
+        className="hero-right animate-float"
         style={{
           position: 'relative',
           display: 'flex',

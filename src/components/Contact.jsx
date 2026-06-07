@@ -76,10 +76,8 @@ function ContactForm() {
   return (
     <div>
       <div
+        className="contact-input-grid"
         style={{
-          display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
-          gap: '1rem',
           marginBottom: '1rem',
         }}
       >
@@ -204,13 +202,10 @@ export default function Contact() {
 
         {/* Two-column layout */}
         <div
+          className="contact-grid"
           style={{
-            display: 'grid',
-            gridTemplateColumns: '1fr 1.4fr',
-            gap: '5rem',
             maxWidth: '1000px',
             margin: '0 auto',
-            alignItems: 'start',
           }}
         >
           {/* Left: contact info */}
