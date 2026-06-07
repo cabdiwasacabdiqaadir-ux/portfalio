@@ -46,7 +46,7 @@ export default function Hero() {
           fontFamily: 'Cormorant Garamond, Georgia, serif',
         }}
       >
-        AA
+        AC
       </div>
 
       {/* ── LEFT TEXT ── */}
